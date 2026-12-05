@@ -1,0 +1,44 @@
+package br.com.zenon.fraud;
+
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+
+public class TransactionIngestor {
+
+    public List<Transaction> ingest(String fileName) {
+        Path path = Path.of(fileName);
+
+        try {
+
+            List<String> lines = Files.readAllLines(path);
+
+            return lines.stream()
+                    .skip(1)
+                    .limit(1000)
+                    .map(this::parseTransaction)
+                    .toList();
+
+        } catch (IOException ex){
+            throw new RuntimeException(ex);
+        }
+
+    }
+
+    private Transaction parseTransaction(String line) {
+
+        String[] fields = line.split(",");
+
+        return new Transaction(
+                Integer.parseInt(fields[0]),
+                PaymentType.valueOf(fields[1]),
+                new BigDecimal(fields[2]),
+                new Customer(fields[3], new BigDecimal(fields[4]), new BigDecimal(fields[5])),
+                new Customer(fields[6], new BigDecimal(fields[7]), new BigDecimal(fields[8])),
+                fields[9].equals("1"),
+                fields[10].equals("1")
+        );
+    }
+}
