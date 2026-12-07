@@ -1,4 +1,4 @@
-# 🏦 Zenón Bank - Projeto Prático: Fundamentos Java
+# 🏦 Zenón Bank - Projeto Prático
 
 Bem-vindo ao repositório base do projeto prático da disciplina de Fundamentos Java. Este projeto simula o backend de uma fintech fictícia, o **Zenón Bank**, onde você aplicará conceitos desde manipulação de tipos básicos até processamento de alta performance e concorrência.
 

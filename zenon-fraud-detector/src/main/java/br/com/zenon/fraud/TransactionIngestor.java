@@ -11,8 +11,8 @@ public class TransactionIngestor {
 
     private int errorSize = 0;
 
-    public List<Transaction> ingest(String fileName) {
-        Path path = Path.of(fileName);
+    public List<Transaction> ingest(String fileName, int transactionsLimit) {
+        Path path = Path.of("data/" + fileName);
 
         try {
 
@@ -20,7 +20,7 @@ public class TransactionIngestor {
 
             var transactions =  lines.stream()
                     .skip(1)
-                    .limit(1000)
+                    .limit(transactionsLimit)
                     .map(this::parseTransaction)
                     .filter(Objects::nonNull)
                     .toList();
