@@ -14,12 +14,13 @@ public class Main {
         transactions.stream().limit(10).forEach(IO::println);
 
         // Find transaction benchmark
-        IO.println("Searching...");
+        IO.println("\nFind transaction benchmark. Searching...");
         var customerName = "C1868032458"; //"C1231006815"; // C12345
         // Search using List
         TransactionRepository repository = new TransactionListRepository(transactions);
         var startTimeList = System.nanoTime();
-        var transactionFound = repository.findByOriginName(customerName);
+        repository.findByOriginName(customerName)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transaction not found for customer name " + customerName));
         IO.println("Search time with list (miliseconds): " + ((System.nanoTime() - startTimeList) / 1_000_000.0));
         // Search using map
         repository = new TransactionMapRepository(transactions);
@@ -29,7 +30,7 @@ public class Main {
         IO.println("Search time with map  (miliseconds): " + ((System.nanoTime() - startTimeMap) / 1_000_000.0));
 
         // Generate report
-        IO.println("Generating report...");
+        IO.println("\nGenerating report...");
         var analyzer = new FraudAnalyzer(transactions);
 
         IO.println("1. Total number of frauds: ");
