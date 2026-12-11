@@ -1,5 +1,10 @@
 package br.com.zenon.fraud;
 
+/**
+ * reads all lines of csv with stream with no limitation of lines
+ * this strategy prevents out of memory error
+ * this can be run gracefully even limiting JVM memory to 128MB -> -Xmx128m
+ */
 public class ReportMain {
 
     private static final String FILE_NAME = "PS_20174392719_1491204439457_log.csv";
