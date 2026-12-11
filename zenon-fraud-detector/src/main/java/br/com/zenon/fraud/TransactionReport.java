@@ -7,6 +7,9 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+/**
+ * Read all lines from a file as a Stream and generate Statistics
+ */
 public class TransactionReport {
 
     private record ReportTransaction(BigDecimal amount, boolean isFraud){}
