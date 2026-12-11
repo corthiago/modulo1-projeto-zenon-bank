@@ -29,7 +29,7 @@ public class Main {
                 .ifPresentOrElse(IO::println, () -> IO.println("Transaction not found for customer name " + customerName));
         IO.println("Search time with map  (miliseconds): " + ((System.nanoTime() - startTimeMap) / 1_000_000.0));
 
-        // Generate report
+        // Generate analysis
         IO.println("\nGenerating report...");
         var analyzer = new FraudAnalyzer(transactions);
 

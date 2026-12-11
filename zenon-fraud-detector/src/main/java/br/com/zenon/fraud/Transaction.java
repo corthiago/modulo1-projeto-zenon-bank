@@ -15,16 +15,13 @@ public record Transaction (
 ) {
 
     public Transaction {
-        Objects.requireNonNull(step, "Step cannot be null");
         Objects.requireNonNull(type, "Payment Type cannot be null");
         Objects.requireNonNull(amount, "Amount cannot be null");
         Objects.requireNonNull(originCustomer);
         Objects.requireNonNull(destinyCustomer);
-        Objects.requireNonNull(isFraud, "IsFraud cannot be null");
-        Objects.requireNonNull(isFlaggedFraud, "IsFlaggedFraud cannot be null");
 
         if(step <= 0 ){
-            throw new IllegalArgumentException("Amount must be bigger than zero");
+            throw new IllegalArgumentException("Step must be bigger than zero");
         }
 
         if(!Arrays.asList(PaymentType.values()).contains(type)){
