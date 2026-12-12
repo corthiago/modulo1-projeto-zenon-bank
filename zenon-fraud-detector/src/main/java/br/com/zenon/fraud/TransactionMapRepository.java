@@ -25,4 +25,9 @@ public class TransactionMapRepository implements TransactionRepository{
         var transactionFound = transactions.get(customerName);
         return transactionFound == null ? Optional.empty() : Optional.of(transactionFound);
     }
+
+    @Override
+    public void save(Transaction transaction) {
+        transactions.putIfAbsent(transaction.originCustomer().name(), transaction);
+    }
 }
